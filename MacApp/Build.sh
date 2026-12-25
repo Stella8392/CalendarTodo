@@ -4,6 +4,17 @@ rid="${1:-}"
 case "$rid" in osx-arm64|osx-x64) ;; *) echo 'Usage: bash MacApp/Build.sh osx-arm64|osx-x64' >&2; exit 2;; esac
 project="$(cd "$(dirname "$0")/.." && pwd)"
 output="$project/dist/mac/$rid"
+case "${2:-preview}" in
+  preview) ;;
+  release)
+    : "${DEVELOPER_ID:?Set Developer ID Application identity}" "${NOTARY_PROFILE:?Set notarytool profile}"
+    [[ "$DEVELOPER_ID" == "Developer ID Application: "* ]] || exit 2
+    mkdir -p "$project/dist/mac"
+    output="$(mktemp -d "$project/dist/mac/release-$rid.XXXXXXXX")"
+    trap 'rm -rf "$output"' EXIT
+    ;;
+  *) exit 2 ;;
+esac
 app="$output/CalendarTodo.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 dotnet publish "$project/MacApp/CalendarTodo.Mac.csproj" -c Release -r "$rid" \
@@ -34,6 +45,10 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$iconset" -o "$app/Contents/Resources/CalendarTodo.icns"
 chmod +x "$app/Contents/MacOS/CalendarTodo.Mac"
+if [[ "${2:-preview}" == release ]]; then
+  bash "$project/MacApp/Notarize.sh" "$app" "$rid" "$project/dist/mac"
+  exit 0
+fi
 codesign --force --deep --sign - --entitlements "$project/MacApp/entitlements.plist" "$app"
 codesign --verify --deep --strict "$app"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$output/CalendarTodo-macOS-$rid-1.5.0-preview.1.zip"

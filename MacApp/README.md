@@ -6,7 +6,7 @@ Mac 版正在开发和验证中，分别提供 Apple 芯片（osx-arm64）和 In
 
 从通过验证的 macOS preview 工作流下载与芯片匹配的预览附件，解压 CalendarTodo.app，将应用拖入「应用程序」后打开。应用自带 .NET 运行时。Apple 芯片选 osx-arm64，Intel 选 osx-x64。
 
-预览包采用本地 ad-hoc 签名，尚未使用 Apple Developer ID 签名和公证。首次打开可能被系统拦截，可在系统「隐私与安全性」中查看该应用的提示并决定是否允许。请核对下载来源和 SHA256SUMS.txt。
+预览包采用本地 ad-hoc 签名，尚未使用 Apple Developer ID 签名和公证。如遇「Apple 无法验证」，先点「完成」。仅在确认来自本仓库 Releases 且 ZIP 的 SHA-256 与发布值一致、信任该版本时，前往「系统设置 → 隐私与安全性」找到 CalendarTodo，点「仍要打开」并确认。若提示含恶意软件或文件损坏，请停止安装。[Apple 说明](https://support.apple.com/zh-cn/102445)
 
 ## 使用
 
@@ -31,3 +31,18 @@ Mac 和 Windows 安装各自保存本地数据，当前没有跨设备云同步�
 ## 构建
 
 在 Mac 上安装 .NET 10 SDK 后，运行 bash MacApp/Build.sh osx-arm64 或 bash MacApp/Build.sh osx-x64。结果在 dist/mac 对应目录。自动化工作流分别在两种芯片的 Mac 上运行核心回归检查、打包和启动检查，并验证钥匙串的新增、读取、更新和删除。
+
+## 维护者在 Mac 上制作公证包
+
+现有 GitHub Actions 只生成临时签名测试包。正式分发请使用可信的干净源码，在装有 Xcode 和 .NET 10 SDK 的 Mac 上操作。钥匙串须有 Apple Developer Program 的 Developer ID Application 证书和对应私钥。用以下命令查看身份并按提示保存同团队公证凭据，切勿提交私钥或密码。
+
+```bash
+security find-identity -v -p codesigning
+xcrun notarytool store-credentials CalendarTodo
+export DEVELOPER_ID='Developer ID Application: 替换为实际名称 (团队ID)'
+export NOTARY_PROFILE=CalendarTodo
+bash MacApp/Build.sh osx-arm64 release
+bash MacApp/Build.sh osx-x64 release
+```
+
+每次构建会向 Apple 提交应用，只有公证通过、装订票据并重新解压验证成功才输出 Verified package 路径。拒绝时用 xcrun notarytool log 提交ID --keychain-profile CalendarTodo 排查。分别在对应芯片的 Mac 上通过浏览器下载并测试首次启动和钥匙串，再将两个目录的 ZIP 和合并后的 SHA256SUMS.txt 用于新发布。旧下载不会自动更新。

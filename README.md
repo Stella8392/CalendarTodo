@@ -18,7 +18,7 @@ Mac 预览版 v1.5.0-preview.1 分别提供 Apple 芯片（osx-arm64）和 Intel
 
 1. 在 Mac 的「关于本机」中确认芯片类型，下载对应的 osx-arm64 或 osx-x64 ZIP。
 2. 解压 CalendarTodo.app，拖入「应用程序」后打开。应用自带 .NET 运行时。
-3. 预览包使用 ad-hoc 签名，尚未进行 Apple Developer ID 正式签名和公证。首次打开可能需要按 macOS「隐私与安全性」中的提示允许应用。
+3. 预览包使用 ad-hoc 签名，尚未进行 Apple Developer ID 正式签名和公证。如遇「Apple 无法验证」，先点「完成」。仅在确认来自本仓库 Releases 且 ZIP 的 SHA-256 与发布值一致、信任该版本时，前往「系统设置 → 隐私与安全性」找到 CalendarTodo，点「仍要打开」并确认。若提示含恶意软件或文件损坏，请停止安装。[Apple 说明](https://support.apple.com/zh-cn/102445)
 4. 在设置中使用自己的完整邮箱账号和授权码，按下方各邮箱教程绑定。Mac 版使用 macOS 钥匙串保存凭据。
 
 Mac 版包括日历角标、按日期查看日程、今日待办、右键删除、多邮箱同步、可调每日同步时间、菜单栏隐藏与唤回及反馈入口。窗口使用 Mac 原生标题栏并支持边缘缩放，日程与待办之间的分隔条可调节高度。真实邮箱登录、日常窗口交互和通知显示仍待人工验收。提醒通过 AppleScript 请求系统通知，实际显示受系统权限影响。 [Mac 完整使用与构建说明](https://github.com/Stella8392/CalendarTodo/blob/v1.5.0-preview.1/MacApp/README.md)
