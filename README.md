@@ -1,38 +1,42 @@
-# 日历与待办
+# 日历与待办 · CalendarTodo
 
-用于 Windows 桌面的浮动日历与待办清单。可以手动添加日程，也可以同时连接多个 163、QQ 或 Gmail 邮箱，统一识别面试、笔试和测评截止时间。绑定邮箱是可选的。
+在 Windows 或 Mac 桌面查看日程、管理今日待办，也可以连接 163、QQ 或 Gmail，自动整理面试、笔试和测评时间。无需绑定邮箱即可使用。
 
-## Windows 下载和安装
+## 最新下载
 
-适用 Windows 10 22H2 x64 和 Windows 11 x64。本版本在 Windows 10 22H2 x64 验证。安装包随附 .NET 和 Windows App SDK 运行组件，无需另外安装开发工具或运行时。
+| 设备 | 最新公开版本 | 直接下载 | 校验值 |
+| --- | --- | --- | --- |
+| Mac · Apple M 系列 | v1.5.0-preview.1 预览版 | [下载 ARM64 ZIP](https://github.com/Stella8392/CalendarTodo/releases/download/v1.5.0-preview.1/CalendarTodo-macOS-osx-arm64-1.5.0-preview.1.zip) | [SHA-256](https://github.com/Stella8392/CalendarTodo/releases/download/v1.5.0-preview.1/SHA256SUMS.txt) |
+| Mac · Intel | v1.5.0-preview.1 预览版 | [下载 x64 ZIP](https://github.com/Stella8392/CalendarTodo/releases/download/v1.5.0-preview.1/CalendarTodo-macOS-osx-x64-1.5.0-preview.1.zip) | [SHA-256](https://github.com/Stella8392/CalendarTodo/releases/download/v1.5.0-preview.1/SHA256SUMS.txt) |
+| Windows 10 22H2 / 11 · x64 | v1.5.0 稳定版 | [下载 Windows ZIP](https://github.com/Stella8392/CalendarTodo/releases/download/v1.5.0/CalendarTodo-Windows-x64-v1.5.0.zip) | [SHA-256](https://github.com/Stella8392/CalendarTodo/releases/download/v1.5.0/SHA256SUMS.txt) |
 
-1. 打开 [GitHub Releases](https://github.com/Stella8392/CalendarTodo/releases/latest)，在 Assets 中下载 Windows x64 安装 ZIP。
-2. 解压整个 ZIP。保留 MSI 和 CAB 在同一目录，阅读随包提供的第三方许可，然后双击 MSI。安装按当前 Windows 用户进行。
-3. 从开始菜单打开「日历与待办」。升级前，从小组件右上角点「×」退出正在运行的版本。
+**本版新增**　月览、日程改期和重复事项。可只调整本次，也可修改后续安排。 [查看版本记录](CHANGELOG.md)
 
-安装包采用自包含部署，当前发布未做 Authenticode 签名。可将下载文件的 SHA-256 与同一 Release 中的校验文件对照。 [Windows App SDK 自包含部署](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/self-contained-deploy/deploy-self-contained-apps)
+### Mac 安装（macOS 14 及以上）
 
-## Mac 预览版
+在  →「关于本机」查看芯片。Apple M 系列选 ARM64，Intel 选 x64。解压 ZIP，将 `CalendarTodo.app` 拖进「应用程序」后打开。
 
-Mac 预览版 v1.5.0-preview.1 分别提供 Apple 芯片（osx-arm64）和 Intel（osx-x64）的自包含 .app，目标 macOS 14 或更新版本。两种架构已在 macOS 15 通过核心回归、打包后启动、最小窗口尺寸、日历与待办显示、本地持久化和钥匙串读写验证。 [下载 Mac 预览版](https://github.com/Stella8392/CalendarTodo/releases/tag/v1.5.0-preview.1) · [验证记录](https://github.com/Stella8392/CalendarTodo/actions/workflows/macos.yml)
+> 预览包采用临时签名，尚未通过 Apple 公证。如果提示「Apple 无法验证」，先点「完成」。仅在确认下载来源、核对 ZIP 的 SHA-256 且信任此版本后，才从「系统设置 → 隐私与安全性」找到 CalendarTodo，点「仍要打开」。如提示含恶意软件或文件损坏，请停止安装。 [查看校验和安装步骤](MacApp/README.md)
 
-1. 在 Mac 的「关于本机」中确认芯片类型，下载对应的 osx-arm64 或 osx-x64 ZIP。
-2. 解压 CalendarTodo.app，拖入「应用程序」后打开。应用自带 .NET 运行时。
-3. 预览包使用 ad-hoc 签名，尚未进行 Apple Developer ID 正式签名和公证。如遇「Apple 无法验证」，先点「完成」。仅在确认来自本仓库 Releases 且 ZIP 的 SHA-256 与发布值一致、信任该版本时，前往「系统设置 → 隐私与安全性」找到 CalendarTodo，点「仍要打开」并确认。若提示含恶意软件或文件损坏，请停止安装。[Apple 说明](https://support.apple.com/zh-cn/102445)
-4. 在设置中使用自己的完整邮箱账号和授权码，按下方各邮箱教程绑定。Mac 版使用 macOS 钥匙串保存凭据。
+### Windows 安装
 
-Mac 版包括日历角标、按日期查看日程、今日待办、右键删除、多邮箱同步、可调每日同步时间、菜单栏隐藏与唤回及反馈入口。窗口使用 Mac 原生标题栏并支持边缘缩放，日程与待办之间的分隔条可调节高度。真实邮箱登录、日常窗口交互和通知显示仍待人工验收。提醒通过 AppleScript 请求系统通知，实际显示受系统权限影响。 [Mac 完整使用与构建说明](https://github.com/Stella8392/CalendarTodo/blob/v1.5.0-preview.1/MacApp/README.md)
+升级前先退出旧版。完整解压 ZIP，让 MSI 和 CAB 保持在同一文件夹，双击 MSI 安装，再从开始菜单打开「日历与待办」。安装包自带运行组件，未使用 Authenticode 签名。
 
-Mac 与 Windows 各自保存本地数据，当前没有跨设备云同步。Mac 预览版的数据默认在 ~/Library/Application Support/CalendarTodo，Windows 稳定版仍可从上方入口下载。
+两个平台分别在本机保存日程和待办，暂不跨设备同步。时间按北京时间计算。
 
-## 桌面操作
+## 使用指南
+
+<details>
+<summary>桌面操作、月览、改期与重复事项</summary>
+
+### 桌面操作
 
 | 要做什么 | 操作 |
 | --- | --- |
 | 移动小组件 | 按住顶部标题区，拖到目标位置后松手 |
 | 改变窗口大小 | 拖动窗口任一边或角 |
 | 改变日程区高度 | 上下拖动日程区和今日待办之间的横条 |
-| 固定窗口或收起 | 点「置顶」或「隐藏」。隐藏后可从任务栏通知区域唤回 |
+| 固定窗口或收起 | 点「置顶」或「隐藏」。隐藏后可从 Windows 通知区域或 Mac 菜单栏唤回 |
 | 浏览日程 | 点日历日期查看当天日程。日期右上角的红圈数字是当天的日程数 |
 | 添加日程 | 点「＋ 日程」。选择日期和时间，默认是当前北京时间 |
 | 管理待办 | 在底部输入任务并选择优先级。勾选后划线、置底，取消勾选可恢复 |
@@ -41,7 +45,7 @@ Mac 与 Windows 各自保存本地数据，当前没有跨设备云同步。Mac 
 
 「今日待办」只展示北京时间当天的任务与日程待办。添加到未来日期的日程，会在相应日期自动进入当天的待办。窗口位置、大小、日程区高度和置顶状态会保存。
 
-## 月度预览、改期与重复事项
+### 月度预览、改期与重复事项
 
 点顶部「月览」将小组件展开成大月视图，点「收起」恢复。两种模式分别保存窗口尺寸和位置。在日期格中查看当日事项，日程与关联待办合并显示；空间不足时点「＋N」查看完整列表。点日期可添加待办或日程，右键空白日期也可添加到当天。
 
@@ -58,9 +62,14 @@ Mac 与 Windows 各自保存本地数据，当前没有跨设备云同步。Mac 
 
 升级会在本地数据库同一目录创建 before-v2 数据库备份，并保留原有日程、完成状态、邮箱绑定和同步进度。备份同样包含个人数据，请勿公开分享。
 
+</details>
+
 ## 多邮箱授权与同步
 
-支持同时绑定多个个人邮箱，包括 163（@163.com）、QQ（@qq.com、@foxmail.com）和 Gmail（@gmail.com、@googlemail.com）。每个账号使用自己的授权凭据，分别保存增量同步进度，日程统一进入日历和今日待办。悬停日程标题可查看来源邮箱。「待确认」也显示来源邮箱。
+在「设置」中选择邮箱渠道，填写完整邮箱地址和对应的授权码或应用专用密码，点「测试并添加 / 更新」。可分别添加多个账号，点「同步」统一导入日程。
+
+<details>
+<summary>查看 163、QQ、Foxmail、Gmail 授权步骤和同步故障排查</summary>
 
 ### 在插件中绑定
 
@@ -125,22 +134,20 @@ IMAP 连接使用 imap.gmail.com，端口 993，TLS。电脑需要能直接连�
 - 识别不完整的邮件进入「待确认」，可补充时间、选择同一邮箱下的原日程或忽略。
 - 不同邮箱收到同一份邀请时，各邮箱分别保留来源和记录。可按来源邮箱查看或删除重复日程。
 - 日程可在开始或截止前 24 小时与 30 分钟通过 Windows 通知提醒。
+- Mac 提醒受系统通知权限影响，详见 [Mac 使用说明](MacApp/README.md)。
 
-从 1.2.0 升级时，原来的 163 绑定会自动加入多账号列表，原有授权凭据、日程和同步进度继续使用。
+</details>
 
-## 提供反馈
+## 数据与隐私
 
-点「同步」右侧的「反馈」，确认后在浏览器打开 GitHub Issue 表单。登录 GitHub、检查内容并提交后，反馈会记录在仓库的 Issues 页面，公开可见。请避免填写邮箱、授权码、私人日程或含个人信息的截图。应用只预填产品版本和反馈提示。 [查看反馈](https://github.com/Stella8392/CalendarTodo/issues)
+- 邮件由本机通过 TLS 只读访问并解析。Windows 凭据管理器和 Mac 钥匙串分别保存各自的授权凭据。解除绑定会移除对应凭据，保留已导入日程。
+- Windows 默认数据目录为 `%LOCALAPPDATA%\CalendarTodo\Data`，Mac 为 `~/Library/Application Support/CalendarTodo`。可用 `CALENDARTODO_DATA_DIR` 指定可写目录。卸载前可解除绑定，卸载后本地数据库仍会保留。
+- 数据库和升级备份可能含私人日程及邮件片段。提交 [问题反馈](https://github.com/Stella8392/CalendarTodo/issues) 时请勿附上数据库、邮箱地址、授权码或私人截图。
 
-## 本地数据与隐私
+<details>
+<summary>从源码构建与第三方许可</summary>
 
-- 无需注册本项目的账号。应用没有项目服务端或应用遥测。邮件同步由本机通过 TLS 直接只读访问对应服务商的收件箱，邮件在本机解析。点击邮箱网页入口时，由系统默认浏览器打开对应站点。
-- Windows 凭据管理器保存客户端授权码。SQLite 保存待办、日程、同步位置、部分邮件元数据及待确认所需的短片段。数据库是当前 Windows 用户的本地文件，包含个人数据，请避免把它上传或分享。
-- 数据默认在当前用户的 %LOCALAPPDATA%\CalendarTodo\Data。需要自定义位置时，可在启动程序的进程环境中设置 CALENDARTODO_DATA_DIR 为自己的可写路径。
-- 每个账号的授权凭据独立保存。解除绑定会移除该账号的 Windows 凭据，卸载前可分别解除绑定。程序卸载会保留本地数据库，若要同时移除本地记录，请在退出程序后删除自己的数据目录。
-- Windows 及运行时组件的数据处理受其各自的隐私政策约束。 [Microsoft 隐私声明](https://privacy.microsoft.com/privacystatement)
-
-## 从源码构建
+[Mac 构建与公证](MacApp/README.md#构建) · [Microsoft 隐私声明](https://privacy.microsoft.com/privacystatement)
 
 需要 Windows x64、.NET 10 SDK 和 WiX Toolset 5。构建只从仓库源码与 NuGet 依赖生成程序，不使用任何邮箱账号或本地数据。
 
@@ -152,3 +159,5 @@ dotnet run --project Verification/CalendarTodo.Verification.csproj
 ~~~
 
 构建结果默认输出到 dist 目录，可用 OutputDirectory 参数改目录。安装或使用时请阅读并遵守随附的第三方条款。 [第三方组件与许可](THIRD-PARTY-NOTICES.md)
+
+</details>
