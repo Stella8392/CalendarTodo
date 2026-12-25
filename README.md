@@ -14,7 +14,7 @@
 
 ### Mac 安装（macOS 14 及以上）
 
-在  →「关于本机」查看芯片。Apple M 系列选 ARM64，Intel 选 x64。解压 ZIP，将 `CalendarTodo.app` 拖进「应用程序」后打开。
+在  →「关于本机」查看芯片。Apple M 系列选 ARM64，Intel 选 x64。解压 ZIP，将 `CalendarTodo.app` 拖进「应用程序」后打开，如遇到安全性问题无法安装或打开则按照下列操作执行，开放权限即可。
 
 > 预览包采用临时签名，尚未通过 Apple 公证。如果提示「Apple 无法验证」，先点「完成」。仅在确认下载来源、核对 ZIP 的 SHA-256 且信任此版本后，才从「系统设置 → 隐私与安全性」找到 CalendarTodo，点「仍要打开」。如提示含恶意软件或文件损坏，请停止安装。 [查看校验和安装步骤](MacApp/README.md)
 
